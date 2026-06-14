@@ -17,34 +17,6 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-    labels:
-    # 1. Enable Traefik for this container
-      - traefik.enable=true
-
-    # 2. Which domain should reach this app?
-      - traefik.http.routers.postgres.rule=Host(`${SUBDOMAIN12}.${DOMAIN_NAME}`)
-  
-    # 3. Enable HTTPS/SSL with automatic certificate
-      - traefik.http.routers.postgres.tls=true
-      - traefik.http.routers.postgres.tls.certresolver=mytlschallenge
-
-    # 4. Accept traffic on HTTP (80) and HTTPS (443)
-      - traefik.http.routers.postgres.entrypoints=web,websecure
-
-    # 5. Tell Traefik which port your app uses internally
-      - traefik.http.services.postgres.loadbalancer.server.port=${PORT12}
-
-    # Security headers 
-      - traefik.http.middlewares.postgres.headers.SSLRedirect=true
-      - traefik.http.middlewares.postgres.headers.STSSeconds=315360000
-      - traefik.http.middlewares.postgres.headers.SSLHost=${DOMAIN_NAME}
-      - traefik.http.middlewares.postgres.headers.browserXSSFilter=true
-      - traefik.http.middlewares.postgres.headers.contentTypeNosniff=true
-      - traefik.http.middlewares.postgres.headers.forceSTSHeader=true
-      - traefik.http.middlewares.postgres.headers.STSIncludeSubdomains=true
-      - traefik.http.middlewares.postgres.headers.STSPreload=true
-      - traefik.http.routers.postgres.middlewares=postgres@docker
-
 volumes:
   postgres_data:
 
