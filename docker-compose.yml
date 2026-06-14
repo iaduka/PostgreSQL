@@ -51,8 +51,8 @@ services:
       - traefik.http.middlewares.pgadmin.headers.STSIncludeSubdomains=true
       - traefik.http.middlewares.pgadmin.headers.STSPreload=true
       - traefik.http.routers.pgadmin.middlewares=pgadmin@docker
-v
-olumes:
+
+volumes:
   postgres_data:
 
 networks:
