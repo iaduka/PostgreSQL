@@ -1,0 +1,5 @@
+# Backup files
+*.bak
+
+# Environment variables (if you move secrets here later)
+.env
